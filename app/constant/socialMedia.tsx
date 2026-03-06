@@ -1,0 +1,27 @@
+export const socialMedia = [
+    {
+        image:'/svg/facebook.svg',
+        link:'https://www.facebook.com/bbsprayagraj/',
+        alt:'facebook'
+    },
+    {
+        image:'/svg/twitter.svg',
+        link:'https://twitter.com/BbsCollege',
+        alt:'facebook'
+    },
+    {
+        image:'/svg/linkdin.svg',
+        link:'https://www.linkedin.com/company/bbscet-prayagraj',
+        alt:'facebook'
+    },
+    {
+        image:'/svg/instagram.svg',
+        link:'https://www.instagram.com/bbs_group_of_institutions/',
+        alt:'facebook'
+    },
+    {
+        image:'/svg/youTube.svg',
+        link:'https://www.youtube.com/channel/UCPEWCEhKGjZCR4q2pQhwIeA?app=desktop',
+        alt:'facebook'
+    },
+]

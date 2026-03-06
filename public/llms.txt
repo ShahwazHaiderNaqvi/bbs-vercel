@@ -1,0 +1,9 @@
+# llms.txt - Official LMS / Educational Verification File for BBS Group of Institutions
+
+Domain: https://bbs.ac.in
+Email: mail@bbs.ac.in
+Phone: 18001200407
+Sitemap: https://bbs.ac.in/sitemap.xml
+Organization: BBS Group of Institutions
+Location: Phaphamau, Prayagraj, Uttar Pradesh, India
+Description: Official LMS verification data for educational institution recognition and compliance.

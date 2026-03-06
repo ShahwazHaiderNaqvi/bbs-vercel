@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://bbs.ac.in
+
+# Sitemaps
+Sitemap: https://bbs.ac.in/sitemap.xml

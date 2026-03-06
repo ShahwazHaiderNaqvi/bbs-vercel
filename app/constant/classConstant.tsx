@@ -1,0 +1,1 @@
+export const animationTailwind = 'transition  pulse   hover:-translate-y-0  hover:scale-110  duration-100'
