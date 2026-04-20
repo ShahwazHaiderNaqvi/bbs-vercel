@@ -48,15 +48,15 @@ const CourseSlider = ({ elements = [{}] }) => {
               className="flex items-center justify-center flex-col font-semibold "
             >
               {data?.attributes?.media?.data?.attributes?.url && (
-                <Image
-                  width={500}
-                  unoptimized={true}
-                  height={50}
-                  loading="lazy"
-                  src={data?.attributes?.media?.data?.attributes?.url}
-                  alt="BBS Faculty"
-                  className="bbs-faculty"
-                />
+             <Image
+  width={400}
+  height={400}
+  unoptimized={true}
+  loading="lazy"
+  src={data?.attributes?.media?.data?.attributes?.url}
+  alt="BBS Faculty"
+  className="w-full h-[360px] sm:h-[260px] object-cover object-top"
+/>
               )}
               {data?.attributes?.name && (
                 <>

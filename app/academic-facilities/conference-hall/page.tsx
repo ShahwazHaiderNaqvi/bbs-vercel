@@ -1,12 +1,6 @@
 'use client';
 import Image from 'next/image';
 import 'animate.css';
-import ButtonCustom from '../../common/button';
-import { international_sec, stateOfArt } from '../../constant/constant';
-import { inDoorGames } from '../../constant/campusLife';
-import { useEffect, useState } from 'react';
-import { redirect } from 'next/navigation';
-
 const lectureTheaters = [
   {
     title: 'lecture',

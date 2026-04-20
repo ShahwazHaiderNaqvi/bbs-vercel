@@ -25,11 +25,11 @@ const BbsInstituionsH = () => {
     <>
       {/* @ts-ignore */}
       <ScrollTrigger onEnter={onEnterViewport} onExit={onExitViewport}>
-        <div className="h-10/12 bg-whiteCol relative">
+        <div className="h-10/12 heroApplyRecruiters relative">
           <div className="z-10 relative ">
-            <div className="text-center pb-10 p-4">
-              <h2 className="text-5xl mt-10"> BBS INSTITUTIONS</h2>
-              <h4 className="m-0">
+            <div className="text-center pb-10 text-whiteCol p-4">
+              <h2 className="text-5xl mt-10 "> BBS INSTITUTIONS</h2>
+              <h4 className="m-0 text-lg">
                 Preparing students to make meaningful contributions to society
                 as engaged citizens and leaders in a complex world
               </h4>
@@ -38,7 +38,8 @@ const BbsInstituionsH = () => {
             <div className="grid  grid-cols-1 sm:grid-cols-2 lg:grid-cols-4  text-center justify-center  ">
               {institution.map((institute: any, index: number) => (
                 <div key={index} className="text-center m-auto relative">
-                  <div className="bg-gradient-to-b from-gradientL to-gradientR absolute bottom-0 rounded-t-2xl h-[40%] md:h-2/3 w-full z-0"></div>
+                  {/* <div className="bg-gradient-to-b from-gradientL to-gradientR absolute bottom-0 rounded-t-2xl h-[40%] md:h-2/3 w-full z-0"></div> */}
+                   <div className="bg-danger absolute bottom-0 rounded-t-2xl h-[40%] md:h-2/3 w-full z-0"></div>
                   <div
                     className={`relative z-10 p-8 animate__animated ${
                       animationStart

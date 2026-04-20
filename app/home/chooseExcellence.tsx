@@ -52,7 +52,7 @@ const ChooseExcellence = () => {
       {/* <div className=" bg-cover chooseExcellence  bg-no-repeat flex relative bg-center justify-center align-middle py-20 overflow-hidden "> */}
              <div className="bg-gray bg-cover  bg-no-repeat flex relative bg-center justify-center align-middle py-20 overflow-hidden ">
         {/* <div className="bg-[#FFFFFF80] absolute inset-0"></div> */}
-        <div className="bg-gray absolute inset-0"></div>
+        <div className="bg-whiteCol absolute inset-0"></div>
 
         <div className="m-auto w-10/12 relative">
           <div className="text-center pb-10 p-4">
@@ -60,7 +60,7 @@ const ChooseExcellence = () => {
               {' '}
               25+ Years Legacy of Academic Excellence
             </h2>
-            <h4 className="text-primary-new-light">
+            <h4 className="text-primary text-lg">
               Existing Website BBS Group of Institutions
             </h4>
           </div>
@@ -107,8 +107,8 @@ const ChooseExcellence = () => {
 />
   </div>
 
-  <h3 className="font-semibold m-0 text-primary-new-light">{list.title}</h3>
-  <h5 className="m-0 text-seaGreen">{list.subTitle}</h5>
+  <h3 className="font-semibold m-0 text-primary">{list.title}</h3>
+  <h5 className="m-0 text-primary text-sm">{list.subTitle}</h5>
 
 </div>
             ))}

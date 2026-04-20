@@ -51,18 +51,18 @@ const EligibilityCriteria = () => {
 
   return (
     <>
-      <div className="md:w-[80vw] w-[100vw] p-5   relative z-10 rounded-xl m-auto md:-mt-15 -mt-5  my-8">
+      <div className="md:w-[80vw] w-[100vw] p-5  pt-10 relative z-10 rounded-xl m-auto md:-mt-15 -mt-5  my-8">
         <div>
-          <h1 className="text-3xl text-center">
+          <h2 className="text-3xl text-center">
             Eligibility Criteria (Session 2026-2027)
-          </h1>
+          </h2>
         </div>
 
         <div className="  m-auto  py-2 mb-2  items-center">
           {courses.map((course: any, index) => (
             <div key={index} className="">
-              <div className="flex bg-secondary justify-between m-2 p-2">
-                <h4 className="m-0">{course.name}</h4>
+              <div className="flex bg-primary justify-between m-2 p-2">
+                <h4 className="m-0 text-whiteCol">{course.name}</h4>
                 <div className=" cursor-pointer bg-primary p-2  ">
                   {state.activeAccordian !== index + 1 ? (
                     <Image

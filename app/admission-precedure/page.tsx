@@ -87,7 +87,7 @@ const AdmissionProcedure = () => {
                     <td className="p-2 border-2 border-gray-dark">
                      <a className="text-primary font-bold" 
                      href={data.website} target="blank">
-                      {data.website}
+                      {data.website.split("//")[1].replace('/','')}
                      </a>
                     </td>
                     <td className="p-2 border-2 border-gray-dark">

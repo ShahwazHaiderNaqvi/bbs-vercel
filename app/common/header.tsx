@@ -179,16 +179,16 @@ const Header = ({ courseList = [] }) => {
       {/* Admission Enquir Form  */}
       <div
         onMouseEnter={handleEnquiryForm}
-        className=" h-10 cursor-pointer bg-danger text-whiteCol py-2 text-sm px-4 rounded-b-xl drop-shadow-md  right-4 origin-right z-50 top-[40%] fixed   rotate-90"
+        className=" h-10 cursor-pointer bg-danger1 text-primary py-2 text-sm px-4 rounded-b-xl drop-shadow-md  right-4 origin-right z-50 top-[40%] fixed   rotate-90"
       >
         Admission Enquiry
       </div>
-      <div className="h-10 cursor-pointer bg-danger text-whiteCol py-2 text-sm px-4 rounded-b-xl drop-shadow-md right-4 origin-right z-50 top-[80%] fixed  rotate-90">
+      <div className="h-10 cursor-pointer bg-danger1 text-whiteCol py-2 text-sm px-4 rounded-b-xl drop-shadow-md right-4 origin-right z-50 top-[80%] fixed  rotate-90">
         <div className="">
           <SocialIcons
          
-            btnColor={'danger'}
-             btnInvert='invert'
+            btnColor={'danger1'}
+            //  btnInvert='invert'
             size={11}
             rotate="-rotate-90"
           ></SocialIcons>
@@ -198,18 +198,29 @@ const Header = ({ courseList = [] }) => {
       <Modal isOpen={isModalOpen} onClose={closeModal} />
 
       <Link target="_blank" href={'https://erp.bbs.ac.in/pay/index.php'}>
-        <h4 className=" cursor-pointer 	 bg-danger text-whiteCol py-2 text-sm px-2 rounded-t-xl drop-shadow-md  -left-11 z-50 top-[25%] fixed   rotate-90">
+        <h4 className=" cursor-pointer 	 bg-danger1 text-primary py-2 text-sm px-2 rounded-t-xl drop-shadow-md  -left-11 z-50 top-[25%] fixed   rotate-90">
           Pay Fee Online
         </h4>
       </Link>
       <Link href={'/alumini-form'}>
-        <div className=" cursor-pointer 	 bg-danger text-whiteCol py-2 text-sm px-4 rounded-t-xl drop-shadow-md  -left-11 z-50 top-[50%] fixed   rotate-90">
+        <div className=" cursor-pointer 	 bg-danger1 text-primary py-2 text-sm px-4 rounded-t-xl drop-shadow-md  -left-11 z-50 top-[50%] fixed   rotate-90">
           Alumini Form
         </div>
       </Link>
 
       {/* --------------------------------Desktop Menu-------------------------------- */}
-      <div
+      {/* <div
+        className={`  flex justify-between drop-shadow-xl items-center  relative z-40 sticky top-0  lg:flex w-full px-5 lg:px-8 xl:px-20 
+  ${
+    state.isSolidVariant || urlPath === '/'
+      ? 'md:bg-[#00000099] bg-whiteCol   '
+      : 'bg-whiteCol'
+  }   
+  ${
+    state.isSolidVariant || urlPath === '/' ? 'text-whiteCol' : 'text-primary'
+  }`}
+      > */}
+        <div
         className={`  flex justify-between drop-shadow-xl items-center  relative z-40 sticky top-0  lg:flex w-full px-5 lg:px-8 xl:px-20 
   ${
     state.isSolidVariant || urlPath === '/'
@@ -272,7 +283,7 @@ const Header = ({ courseList = [] }) => {
             className={`text-whiteCol  py-2 m-0  hideTopbar flex justify-between gap-4 items-center `}
           >
             {topBar.map((item: any, index) => (
-              <>
+              // <>
                 <div className="flex gap-3 items-center" key={index}>
                   {item.image && (
                     <Image
@@ -307,7 +318,7 @@ const Header = ({ courseList = [] }) => {
                     </h5>
                   )}
                 </div>
-              </>
+              // </>
             ))}
 
             <Link href={'/apply-online'} target="_blank">
@@ -326,10 +337,10 @@ const Header = ({ courseList = [] }) => {
 
             <div className="flex  h-14 items-center">
               {topBarRight.map((item: any, index) => (
-                <>
+                // <>
                   <div
                     className={`flex gap-3 items-center  h-full px-4 py-2 ${
-                      item.number ? 'bg-whiteCol' : 'bg-danger'
+                      item.number ? 'bg-whiteCol' : 'bg-danger1'
                     } `}
                     key={index}
                   >
@@ -347,8 +358,11 @@ const Header = ({ courseList = [] }) => {
                         href={item.link}
                         className="flex items-center w-full h-full"
                       >
-                        <h5
+                        {/* <h5
                           className={`m-0 flex items-center font-semibold text-whiteCol h-full w-full`}
+                        > */}
+                         <h5
+                          className={`m-0 flex items-center font-semibold text-primary h-full w-full`}
                         >
                           {item.title}
                         </h5>
@@ -362,7 +376,7 @@ const Header = ({ courseList = [] }) => {
                       </div>
                     )}
                   </div>
-                </>
+                // </>
               ))}
             </div>
           </div>
@@ -423,7 +437,7 @@ const Header = ({ courseList = [] }) => {
                       >
                         {(state.activeMenu?.subMenu || []).map(
                           (item: any, index: number) => (
-                            <div key={index} className="flex gap-2   	">
+                            <div key={index} className="flex gap-2">
                               <div className="mt-2"></div>
                               <Link
                                 href={`${item?.link || '#'}`}

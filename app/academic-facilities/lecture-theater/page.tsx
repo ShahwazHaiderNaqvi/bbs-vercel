@@ -56,7 +56,6 @@ const LectureTheatre = () => {
               className=" bgImage_about "
             />
           </div>
-
           <h1 className="">Lecture Theaters</h1>
           <h4 className="text-justify">
             &emsp;&emsp;BBS Group of institutions has 73 classrooms which are

@@ -22,6 +22,71 @@ const createAdmissionApply = (payload: any = {}) => {
   );
 };
 
+// const getAdmissionApply = async (type: 'admin' | 'others',  page = 1,
+//   pageSize = 100) => {
+// const query = `?populate=*&sort=id:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`;
+
+//   const res = await responseFormatter(
+//     http.get(`/admission-applies${query}`)
+//   );
+
+//   if (res?.data) {
+//     let data = res.data;
+//     console.log(data,"dataaaaa")
+
+//     // 🔥 SOURCE FILTER
+//     if (type === 'admin') {
+//       data = data.filter(
+//         (item: any) =>
+//           item.attributes.source === 'meta' ||
+//           item.attributes.source === 'google'
+//       );
+//     } else if (type === 'others') {
+//       data = data.filter(
+//         (item: any) => item.attributes.source === 'others'
+//       );
+//     }
+
+//     // 🔥 LATEST FIRST (ID DESC)
+//     data = data.sort((a: any, b: any) => b.id - a.id);
+
+//     return data;
+//   }
+
+//   return [];
+// };
+
+const getAdmissionApply = async (
+  type: 'admin' | 'others',
+  page = 1,
+  pageSize = 50
+) => {
+  let sourceFilter =
+    type === 'admin'
+      ? '&filters[source][$in][0]=meta&filters[source][$in][1]=google'
+      : '&filters[source][$eq]=others';
+
+  const res = await responseFormatter(
+    http.get(
+      `/admission-applies?populate=*&sort=id:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}${sourceFilter}`
+    )
+  );
+ console.log(res?.data,"dataaaaa")
+  return res?.data || [];
+};
+
+const createAdmissionApplyMeta = (payload: any = {}) => {
+  const query = "?populate=*";
+  return responseFormatter(
+    http.post(`/admission-applies${query}`, payload)
+  );
+};
+const createAdmissionApplyGoogle = (payload: any = {}) => {
+  const query = "?populate=*";
+  return responseFormatter(
+    http.post(`/admission-applies${query}`, payload)
+  );
+};
 const getCourseList = () => {
   const query = "?populate=*";
   return responseFormatter(
@@ -191,6 +256,9 @@ const AppService: any = {
   createContact,
   createAdmissionEnquiry,
   createAdmissionApply,
+  getAdmissionApply,
+  createAdmissionApplyMeta,
+  createAdmissionApplyGoogle,
   getCourseList,
   getBannerList,
   getPressReleaseList,

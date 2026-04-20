@@ -63,17 +63,17 @@ const programOffered = [
 const departmentOffered = [
   {
     title: 'ECE',
-    link: '/under-construction',
+    link: '/electronics-communication-engineering',
     intake: '60',
   },
   {
     title: 'AI & ML',
-    link: '/under-construction',
+    link: '/btech-aiml',
     intake: '120',
   },
   {
     title: 'M.Tech CSE',
-    link: '/under-construction',
+    link: '/m-tech-cse',
     intake: '18',
   },
   {

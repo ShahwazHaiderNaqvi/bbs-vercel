@@ -8,8 +8,9 @@ const NewsEventsSection = ({
   eventList = []
 }) => {
   return (
-    <div className="flex justify-center  items-center pt-10 pb-14  bg-[#F5F5F5]">
-      <div className="grid grid-cols-1 sm:gap-24 gap-10 md:mx-20 sm:mx-10  md:flex-row w-full max-w-[74rem] px-10"> 
+    // <div className={`bg-[url('/home/futureReadyBg.webp')]  md:bg-cover  relative px-6  py-8   bg-no-repeat  bg-center flex justify-center  items-center`}>
+       <div className={`relative  pb-8   bg-no-repeat  bg-center flex justify-center  items-center`}>
+      <div className="grid grid-cols-1 sm:gap-14 gap-10  md:flex-row w-full  pb-8"> 
       <News newsList={newsList} />
       <Events eventList={eventList} />
         {/* <Sections

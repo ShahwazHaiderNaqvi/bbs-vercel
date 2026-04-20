@@ -22,10 +22,11 @@ const FindCourses = ({ courseList = [] }: any) => {
 
   const defaultState = {
     renderList: 'Bachelor Courses',
+    isHover: false,
   };
-  
 
   const [state, setState] = useState(defaultState);
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   const handleSlider = (value: any) => {
     setState((prev: any) => ({ ...prev, renderList: value }));
@@ -36,11 +37,15 @@ const FindCourses = ({ courseList = [] }: any) => {
 
   return (
     <>
-      <div className="h-3/4 bg-gray">
+      {/* <div className={`bg-[url('/home/futureReadyBg.webp')]  md:bg-cover  relative px-6 md:px-16 py-8   bg-no-repeat  bg-center flex justify-center  items-center`}></div> */}
+      {/* <div className={`h-3/4 bg-[url('/home/FutureReadyProgrammesBg.webp')]  md:bg-cover  relative px-6 md:px-16 py-8   bg-no-repeat  bg-center flex justify-center  items-center`}> */}
+      <div
+        className={` md:bg-cover  relative px-6 md:px-16 py-8   bg-no-repeat  bg-center flex justify-center  items-center`}
+      >
         <div className="z-10 relative py-16">
           <div className="text-center pb-10 p-4">
             <h2 className="text-5xl text-primary"> Future Ready Programmes</h2>
-            <h4 className="text-primary-new-light">
+            <h4 className="text-primary text-lg">
               Discover diverse new age programmes designed to shape future
               leaders
             </h4>
@@ -52,32 +57,55 @@ const FindCourses = ({ courseList = [] }: any) => {
            <h4 className="mb-4  text-justify">
              Find the perfect courses to boost your knowledge and achieve your career ambitions.
             </h4></div> */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-8">
               {courseList?.length > 0 &&
                 courseList.map((course: any, index: number) => (
                   <div
                     key={index}
                     data-aos="fade-right"
                     className=" "
+                    onMouseEnter={() => setHoverIndex(index)}
+                    onMouseLeave={() => setHoverIndex(null)}
                   >
                     <Link href={course?.attributes?.detailed_view_link}>
-                      <div className="flex justify-center items-center group h-[120px] w-[120px] sm:h-[160px] sm:w-[160px] p-2 rounded-md border border-seaGreen group-hover:border-primary  group-hover:bg-primary-new-light  cursor-pointer bg-whiteCol flex flex-col items-center  text-center  transform transition-transform duration-300 ease-in-out hover:scale-110">
-                        <div className="bg-primary-new-light group-hover:bg-danger transition-all duration-1000 absolute h-full w-[0%] group-hover:w-full top-0 left-0 rounded-md"></div>
-
-                        <Image
+                      <div className="flex justify-center items-center group h-[120px] w-[120px] md:h-[140px] md:w-[140px] xl:h-[160px] xl:w-[160px] p-2 rounded-md border border-seaGreen group-hover:border-primary  group-hover:bg-primary-new-light  cursor-pointer bg-whiteCol flex flex-col items-center  text-center  transform transition-transform duration-300 ease-in-out hover:scale-110">
+                        <div
+                          className="bg-primary-new-light group-hover:bg-danger transition-all duration-1000 absolute h-full w-[0%] group-hover:w-full top-0 left-0 rounded-md"
+                        ></div>
+ <Image
                           unoptimized={true}
-                          src="/home/chooseExcellence/ranking.webp"
+                          src={course?.attributes?.media?.data?.attributes?.url}
                           width={40}
                           alt="Best University"
                           height={40}
-                          className="transition-all duration-500 group-hover:scale-120 group-hover:-translate-y-1 group-hover:rotate-6"
+                          className={`transition-all duration-500 group-hover:scale-120 group-hover:-translate-y-1 group-hover:rotate-6
+                               ${
+                                 hoverIndex === index
+                                   ? 'invert'
+                                   : '[filter:invert(29%)_sepia(93%)_saturate(2037%)_hue-rotate(342deg)_brightness(93%)_contrast(95%)]'
+                               }
+                               `}
                         />
+                        {/* <Image
+                          unoptimized={true}
+                          src="/home/chooseExcellence/online-learning.png"
+                          width={40}
+                          alt="Best University"
+                          height={40}
+                          className={`transition-all duration-500 group-hover:scale-120 group-hover:-translate-y-1 group-hover:rotate-6
+                               ${
+                                 hoverIndex === index
+                                   ? 'invert'
+                                   : '[filter:invert(29%)_sepia(93%)_saturate(2037%)_hue-rotate(342deg)_brightness(93%)_contrast(95%)]'
+                               }`}
+                        /> */}
+                        
                         <div className="flex flex-col items-center gap-0.5 leading-tight">
-                          <h2 className="text-primary-new-light text-lg text-center leading-tight m-2 group-hover:text-whiteCol z-20">
+                          <h2 className="text-primary text-lg text-center leading-tight m-2 group-hover:text-whiteCol z-20">
                             {course?.attributes?.name}
                           </h2>
 
-                          <h5 className="hidden sm:block text-primary-new-light text-xs text-center leading-tight m-0 group-hover:text-whiteCol z-20">
+                          <h5 className="hidden sm:block text-gradientR text-[10px] text-center leading-tight m-0 group-hover:text-whiteCol z-20">
                             {
                               course?.attributes?.department?.data?.attributes
                                 ?.name

@@ -169,21 +169,22 @@ const Home = ({}) => {
           eventList={state.eventList}
         />
         <CongractsSection />
-        <CollegeVideo
+        {/* <CollegeVideo
           videoUrl={
             state.homePageData?.attributes?.banner_video?.data?.attributes?.url
           }
-        />
+        /> */}
+         <Innovative />
         <div>
           <LifeAtBBS />
         </div>
-        <Innovative />
+           <TestimonialSection />
         <InternationalExposure />
         <BbsGroupInstitutions />
         {/* <InfrastructureSection /> */}
        
 
-        <TestimonialSection />
+    
       </div>
       {/* <SubscribeSection /> */}
     </>

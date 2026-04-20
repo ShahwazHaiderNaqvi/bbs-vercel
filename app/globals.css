@@ -120,7 +120,7 @@ h6 {
 
 /* Congorcts Section Bacground */
 .congo-bg {
-  background: url('../public/home/congracts-section/placement.webp') no-repeat;
+  background: url('../public/home/congracts-section/bestPlacementsHcl.webp') no-repeat;
   background-size: cover;
 
   background-position: bottom;
@@ -130,7 +130,7 @@ h6 {
 }
 /* Infrastructure Section */
 .bg-class {
-  background: url('/home/infrastructure-section/Photo 9 NEW (in background behind building photos) (1).webp');
+  background: url('/home/infrastructure-section/ourInfrastructureBg.webp');
   background-size: cover;
 }
 
@@ -288,10 +288,10 @@ h6 {
   object-fit: cover;
 }
 .bgImage_blog {
-  background-size: cover;
+  position: relative;   
   width: 100vw;
-  height: auto;
-  object-fit: cover;
+  /* height: 500px;         */
+  overflow: hidden;
 }
 .bgImage_news {
   background-size: cover;
@@ -606,7 +606,8 @@ h6 {
 /* -----------HeroApply Start--------------------- */
 
 .heroApply {
-  background-image: url('/slider/slide/apply/apply-online.webp');
+  /* background-image: url('/slider/slide/apply/apply-online.webp'); */
+  background-image: url('/slider/slide/apply/applyOnlineHero.webp');
   object-fit: cover;
 
   height: 100vh;
@@ -614,9 +615,16 @@ h6 {
   background-repeat: no-repeat;
   background-size: cover;
 }
+.heroApplyRecruiters {
+  background-image: url('/slider/slide/apply/bbsInstitutionBg.webp');
+  object-fit: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
 
 .courseOnline {
-  background-image: url('/slider/slide/apply/apply-online_2nd.webp');
+  background-image: url('/slider/slide/apply/applyPrg.webp');
   object-fit: cover;
 
   height: auto;
@@ -632,9 +640,9 @@ h6 {
 }
 
 /* BBS Faculty */
-.bbs-faculty {
+/* .bbs-faculty {
   min-height: 350px;
-}
+} */
 
 /* react Input Phone */
 .react-tel-input .form-control {
@@ -656,16 +664,16 @@ h6 {
 /* lifeBBS */
 
 .lifeBBS {
-  background-image: url('/home/Photo 4 NEW.webp');
+  background-image: url('/home/studentsLifeBbs.webp');
   background-attachment: fixed;
   overflow: hidden;
 }
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   .lifeBBS {
     background-image: none;
     background-attachment: none;
   }
-}
+} */
 
 .bestUniversity {
   background-image: url('/home/bestUniversity/bestUniversity (1).webp');

@@ -38,20 +38,20 @@ const Events = ({ eventList = [] }) => {
   }, []);
 
   return (
-    <div className="grid grid-cols-1 gap-2">
+    <div className="grid grid-cols-1 gap-2 px-10 md:px-20">
       <div className="flex justify-between items-center">
         <h2 className="text-start text-3xl md:text-5xl  text-primary"> Events</h2>
         <div className="flex justify-center gap-4 mt-4">
           <button
             onClick={() => swiperRef.current?.slidePrev()}
-            className="bg-[#155a96] text-white p-1 rounded-md"
+            className="bg-primary text-white p-1 rounded-md"
           >
             <ChevronLeft className="w-8 h-8 text-whiteCol" />
           </button>
 
           <button
             onClick={() => swiperRef.current?.slideNext()}
-            className="bg-primary-new-light text-white p-1 rounded-md"
+            className="bg-primary text-white p-1 rounded-md"
           >
             <ChevronRight className="w-8 h-8 text-whiteCol" />
           </button>
@@ -75,7 +75,7 @@ const Events = ({ eventList = [] }) => {
             spaceBetween: 20,
           },
           694: {
-            slidesPerView: 2,
+            slidesPerView: 1,
             spaceBetween: 20,
           },
           772: {
@@ -141,12 +141,12 @@ const Events = ({ eventList = [] }) => {
                 <h3 className="text-start text-xl font-semibold text-primary  line-clamp-1 leading-tight">
                   {elements?.attributes?.title}
                 </h3>
-                 <p className="text-sm -mt-3 leading-4 text-justify line-clamp-3 text-seaGreen">
+                 <p className="text-sm -mt-3 leading-4 text-justify line-clamp-3 text-gradientR">
               {elements?.attributes?.description}
             </p>
                 
-                <div className="flex justify-between items-center w-full">
-                   <p className="text-xs md:text-sm font-medium text-center sm:leading-6 leading-5 text-neutral-400 text-nowrap text-seaGreen">
+                <div className="flex justify-between gap-2 items-center w-full">
+                   <p className="text-xs  font-medium text-center sm:leading-6 leading-5 text-neutral-400 text-nowrap text-gradientR">
                 {elements?.attributes?.date
                   ? new Date(elements?.attributes?.date).toDateString()
                   : '-'}
@@ -154,7 +154,7 @@ const Events = ({ eventList = [] }) => {
                   <Link href={`/events/${elements.id}`}>
                     <ButtonCustom
                       target="_blank"
-                      btnColor="seaGreen"
+                      btnColor="primary"
                       textCol="whiteCol"
                       btnText="Know More"
                       btnHeight='9'

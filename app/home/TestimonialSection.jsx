@@ -44,6 +44,7 @@ const hrTestimonials = [
 ];
 const StudentTestimonial = [
   {
+    id: 1,
     name: 'Shivangi Rai',
     image: 'studentTestimonial/ShivangiRai.webp',
     program: 'B.Tech CSE 4th Year',
@@ -51,6 +52,7 @@ const StudentTestimonial = [
       "BBS' Corporate Relations and Training Cell delivers industry-oriented guest lectures and training programs.",
   },
   {
+    id: 2,
     name: 'Shambhavi Singh',
     image: 'studentTestimonial/ShambhaviSingh.webp',
     program: 'MBA 1st Year',
@@ -58,6 +60,7 @@ const StudentTestimonial = [
       'Being an MBA student, I am learning a lot from various industrial visits and extracurricular activities.',
   },
   {
+    id: 3,
     name: 'Rajan Yadav',
     image: 'studentTestimonial/RajanYadav.webp',
     program: 'B.Tech CSE 2nd Year',
@@ -65,6 +68,7 @@ const StudentTestimonial = [
       'College provides an open environment to explore and pursue your interests.',
   },
   {
+    id: 4,
     name: 'Ritesh Tiwari',
     image: 'studentTestimonial/RiteshTiwari.webp',
     program: 'D.Pharm 1st Year',
@@ -72,6 +76,7 @@ const StudentTestimonial = [
       'Practical classroom program with educational excursions and healthcare trainings for Pharmacy.',
   },
   {
+    id: 5,
     name: 'Aman Yadav',
     image: 'studentTestimonial/AmanYadav.webp',
     program: 'B.Tech ME 3rd Year',
@@ -79,6 +84,7 @@ const StudentTestimonial = [
       'At BBS, illustrative labs sessions and workshops are defining my engineering skills.',
   },
   {
+    id: 6,
     name: 'Riya Ojha',
     image: 'studentTestimonial/RiyaOjha.webp',
     program: 'MBA 2nd Year',
@@ -146,11 +152,15 @@ const elements = [
   },
 ];
 
+
 const defaultState = {
   isLoading: false,
   testimonialList: [],
   testimonialCategoryList: [],
+  selectedTestimonial: "",
+  selectedCategory:"Student Testimonial"
 };
+
 
 const TestimonialSection = () => {
   const [state, setState] = useState(defaultState);
@@ -159,6 +169,8 @@ const TestimonialSection = () => {
   const fetchTestimonialList = async () => {
     setState((prevState) => ({ ...prevState, isLoading: true }));
     const { data, error } = await AppService.getTestimonialList();
+    console.log(data, 'ttttttttttttt');
+
     if (!error) {
       setState((prevState) => ({
         ...prevState,
@@ -167,7 +179,12 @@ const TestimonialSection = () => {
     }
     setState((prevState) => ({ ...prevState, isLoading: false }));
   };
-
+  const handleSelectedTestimonial = (id) => {
+    setState((prevState) => ({ ...prevState, selectedTestimonial: id }));
+  };
+   const handleSelectedCategory = (category) => {
+    setState((prevState) => ({ ...prevState,selectedTestimonial: "", selectedCategory: category }));
+  };
   const fetchTestimonialCategoryList = async () => {
     setState((prevState) => ({ ...prevState, isLoading: true }));
     const { data, error } = await AppService.getTestimonialCategoryList();
@@ -179,6 +196,9 @@ const TestimonialSection = () => {
     }
     setState((prevState) => ({ ...prevState, isLoading: false }));
   };
+  useEffect(() => {
+    
+  }, [state.selectedTestimonial]);
 
   useEffect(() => {
     fetchTestimonialCategoryList();
@@ -190,159 +210,252 @@ const TestimonialSection = () => {
   }, []);
 
   return (
-    <div className="relative ">
-      <div className="great-vibes-regular py-6 transform translate-y-14 md:text-7xl text-5xl text-danger  text-center leading-6 relative z-20 tangerine-bold ">
+    <div className="flex flex-col justify-center gap-16 w-full bg-whiceCol justify-center relative px-16 pb-16">
+      <div className="great-vibes-regular pb-20 transform translate-y-14 md:text-7xl text-5xl text-primary  text-center leading-6 relative z-20 tangerine-bold ">
         Testimonial
       </div>
+      <div className="grid grid-cols-1 md:grid-cols-[25%_75%] gap-10">
+        <div>
+          <div className="grid grid-cols-3 gap-1 pb-2">
+            {state.testimonialCategoryList.map((category, index) => {
+              return (
+                <div className='px-4 pb-2' key={index}>
+                  {' '}
+                  <h5 className={`flex  text-primary leading-tight text-base text-primary font-semibold cursor-pointer`}
+                  onClick={() => handleSelectedCategory(category?.attributes?.Category)}>
+                    {category?.attributes?.Category?.split(' ')[0]}
+                  </h5>
+                  {state.selectedCategory === category?.attributes?.Category &&
+                  <hr className="border-b-[3px] -mt-1 border-danger  w-16" />}
+                  
+                </div>
+              );
+            })}
+          </div>
 
-      <div className="flex p-14 gap-6 m-auto w-full">
-        {/* 1st------------------------------------ */}
-        <div className="hidden lg:block h-full w-[30%] m-auto">
-          <h2 className="text-center">
-            {state.testimonialCategoryList[0]?.attributes?.Category}
-          </h2>
-          <Swiper
-            cssMode={true}
-            autoplay={{
-              delay: 2500,
-              disableOnInteraction: false,
-            }}
-            loop={true}
-            modules={[Autoplay]}
-            className=" "
-          >
-            {state.testimonialList
-              .filter(
+          <div className="grid grid-cols-3 gap-3">
+            {state.testimonialList.filter(
                 (item) =>
-                  item?.attributes?.testimonial_category?.data?.attributes
+                   item?.attributes?.testimonial_category?.data?.attributes
                     ?.Category ===
-                  state.testimonialCategoryList[0]?.attributes?.Category
-              )
-              .map((slide, index) => (
-                <SwiperSlide className="" key={index}>
+                  state.selectedCategory
+         ).map((element, index) => {
+           if (index === 0 && !state.selectedTestimonial) {
+            setState((prev)=>({
+              ...prev,selectedTestimonial:element?.id
+            }))
+           }
+              return  (
+                <div key={index} data-aos="fade-right">
                   <div
-                    style={{
-                      backgroundImage: `url(${slide?.attributes?.media?.data?.attributes?.url})`,
-                    }}
-                    className="bg-cover bg-no-repeat w-40 h-40 rounded-full relative bg-center m-auto
-              border-4 drop-shadow-xl border-whiteCol z-30 -mb-5 "
-                  ></div>
-                  <div className="relative rounded-3xl bg-primary text-white h-min lg:min-h-[230px] md:min-h-[170px] md:px-10 px-8 py-8  mx-auto my-auto">
-                    <h2 className="m-0 text-secondary">
-                      {slide?.attributes?.name}
-                    </h2>
-                    <h5 className="m-0 mb-2 text-whiteCol">
-                      {slide?.attributes?.programme}
-                    </h5>
-                    <h5 className="m-0 text-justify text-whiteCol">
-                      {slide?.attributes?.description}
-                    </h5>
+                    className={`${state.selectedTestimonial !== element?.id && 'opacity-50'} m-auto animate__animated animate__slideInLeft cursor-pointer`}
+                    onClick={() => handleSelectedTestimonial(element.id)}
+                  >
+                    <Image
+                      unoptimized={true}
+                      src={element?.attributes?.media?.data?.attributes?.url}
+                      width={100}
+                      height={100}
+                      alt={'testimonial'}
+                      className={` rounded-full w-14 h-14`}
+                      
+                    />
                   </div>
-                </SwiperSlide>
-              ))}
-          </Swiper>
+                </div>
+              );
+            })}
+          </div>
         </div>
-
-        {/* 2nd------------------------------------ */}
-        <div className="h-full lg:w-[30%] md:w-[45%] w-[90%] m-auto ">
-          <h2 className="text-center">
-            {state.testimonialCategoryList[1]?.attributes?.Category}
-          </h2>
-          <Swiper
-            cssMode={true}
-            autoplay={{
-              delay: 2500,
-              disableOnInteraction: false,
-            }}
-            loop={true}
-            modules={[Autoplay]}
-            className=" "
-          >
-            {state.testimonialList
-              .filter(
+        <div className="grid grid-cols-1">
+            {state.testimonialList.filter(
                 (item) =>
-                  item?.attributes?.testimonial_category?.data?.attributes
+                   item?.attributes?.testimonial_category?.data?.attributes
                     ?.Category ===
-                  state.testimonialCategoryList[1]?.attributes?.Category
-              )
-              .map((slide, index) => (
-                <SwiperSlide className="" key={index}>
-                  <div
-                    style={{
-                      backgroundImage: `url(${slide?.attributes?.media?.data?.attributes?.url})`,
-                    }}
-                    className="bg-cover bg-no-repeat w-40 h-40 rounded-full relative bg-center m-auto
-              border-4 drop-shadow-xl border-whiteCol z-30 -mb-5 "
-                  ></div>
-                  <div className="relative rounded-3xl bg-primary text-white  lg:min-h-[230px]  min-h-[170px] md:px-10 px-8 py-8  mx-auto my-auto">
-                    <h2 className="m-0 text-secondary">
-                      {slide?.attributes?.name}
-                    </h2>
-                    <h5 className="m-0 mb-2 text-whiteCol">
-                      {slide?.attributes?.programme}
+                  state.selectedCategory
+         ).map((element, index) => {
+            return (
+              state.selectedTestimonial === element?.id && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8" key={index}>
+                  <div className="flex flex-col gap-2">
+                    <h5 className="text-base font-medium text-primary">
+                     {element?.attributes?.description}
                     </h5>
-                    <h5 className="m-0 text-justify text-whiteCol">
-                      {slide?.attributes?.description}
-                    </h5>
+                    <div>
+                      <h2 className="m-0 text-primary ">{element?.attributes?.name}</h2>
+                      <h5 className="mt-0 text-base font-medium text-primary leading-tight">
+                       {element?.attributes?.programme}
+                      </h5>
+                    </div>
+                    <div className='flex justify-center rounded-3xl bg-primary px-2 py-1 text-whiteCol font-medium w-full md:w-1/2'>{state.selectedCategory}</div>
                   </div>
-                </SwiperSlide>
-              ))}
-          </Swiper>
-        </div>
-
-        {/* 3rd------------------------------------ */}
-        <div className="hidden md:block   h-full lg:w-[30%] md:w-[45%] m-auto ">
-          <h2 className="text-center">
-            {state.testimonialCategoryList[2]?.attributes?.Category}
-          </h2>
-
-          <Swiper
-            cssMode={true}
-            autoplay={{
-              delay: 2500,
-              disableOnInteraction: false,
-            }}
-            loop={true}
-            modules={[Autoplay]}
-            className=" "
-          >
-            {state.testimonialList
-              .filter(
-                (item) =>
-                  item?.attributes?.testimonial_category?.data?.attributes
-                    ?.Category ===
-                  state.testimonialCategoryList[2]?.attributes?.Category
+                  <Image
+                    unoptimized={true}
+                    src={element.attributes?.media?.data?.attributes?.url}
+                    width={1000}
+                    height={1000}
+                    alt={'testimonial'}
+                    className={`rounded-lg w-80 h-80`}
+                  />
+                </div>
               )
-              .map((slide, index) => (
-                <SwiperSlide className="" key={index}>
-                  <div
-                    style={{
-                      backgroundImage: `url(${slide?.attributes?.media?.data?.attributes?.url})`,
-                    }}
-                    className="bg-cover bg-no-repeat w-40 h-40 rounded-full relative bg-center m-auto
-              border-4 drop-shadow-xl border-whiteCol z-30 -mb-5 "
-                  ></div>
-                  <div className="relative rounded-3xl bg-primary text-white h-min lg:min-h-[230px] md:min-h-[170px]  md:px-10 px-8 py-8  mx-auto my-auto">
-                    <h2 className="m-0 text-secondary">
-                      {slide?.attributes?.name}
-                    </h2>
-                    <h5 className="m-0 mb-2 text-whiteCol">
-                      {slide?.attributes?.programme}
-                    </h5>
-                    <h5 className="m-0 mb-2 text-secondary ">
-                      {slide?.attributes?.batch}
-                    </h5>
-                    <h5 className="m-0 text-justify text-whiteCol">
-                      {slide?.attributes?.description}
-                    </h5>
-                  </div>
-                </SwiperSlide>
-              ))}
-          </Swiper>
+            );
+          })}
         </div>
       </div>
-      <div className="w-full h-48   absolute bottom-0 left-0  bg-danger"></div>
     </div>
+    // <div className="relative">
+    //   <div className="great-vibes-regular py-6 transform translate-y-14 md:text-7xl text-5xl text-danger  text-center leading-6 relative z-20 tangerine-bold ">
+    //     Testimonial
+    //   </div>
+
+    //   <div className="flex p-14 gap-6 m-auto w-full">
+    //     {/* 1st------------------------------------ */}
+    //     <div className="hidden lg:block h-full w-[30%] m-auto">
+    //       <h2 className="text-center">
+    //         {state.testimonialCategoryList[0]?.attributes?.Category}
+    //       </h2>
+    //       <Swiper
+    //         cssMode={true}
+    //         autoplay={{
+    //           delay: 2500,
+    //           disableOnInteraction: false,
+    //         }}
+    //         loop={true}
+    //         modules={[Autoplay]}
+    //         className=" "
+    //       >
+    //         {state.testimonialList
+    //           .filter(
+    //             (item) =>
+    //               item?.attributes?.testimonial_category?.data?.attributes
+    //                 ?.Category ===
+    //               state.testimonialCategoryList[0]?.attributes?.Category
+    //           )
+    //           .map((slide, index) => (
+    //             <SwiperSlide className="" key={index}>
+    //               <div
+    //                 style={{
+    //                   backgroundImage: `url(${slide?.attributes?.media?.data?.attributes?.url})`,
+    //                 }}
+    //                 className="bg-cover bg-no-repeat w-40 h-40 rounded-full relative bg-center m-auto
+    //           border-4 drop-shadow-xl border-whiteCol z-30 -mb-5 "
+    //               ></div>
+    //               <div className="relative rounded-3xl bg-primary text-white h-min lg:min-h-[230px] md:min-h-[170px] md:px-10 px-8 py-8  mx-auto my-auto">
+    //                 <h2 className="m-0 text-secondary">
+    //                   {slide?.attributes?.name}
+    //                 </h2>
+    //                 <h5 className="m-0 mb-2 text-whiteCol">
+    //                   {slide?.attributes?.programme}
+    //                 </h5>
+    //                 <h5 className="m-0 text-justify text-whiteCol">
+    //                   {slide?.attributes?.description}
+    //                 </h5>
+    //               </div>
+    //             </SwiperSlide>
+    //           ))}
+    //       </Swiper>
+    //     </div>
+
+    //     {/* 2nd------------------------------------ */}
+    //     <div className="h-full lg:w-[30%] md:w-[45%] w-[90%] m-auto ">
+    //       <h2 className="text-center">
+    //         {state.testimonialCategoryList[1]?.attributes?.Category}
+    //       </h2>
+    //       <Swiper
+    //         cssMode={true}
+    //         autoplay={{
+    //           delay: 2500,
+    //           disableOnInteraction: false,
+    //         }}
+    //         loop={true}
+    //         modules={[Autoplay]}
+    //         className=" "
+    //       >
+    //         {state.testimonialList
+    //           .filter(
+    //             (item) =>
+    //               item?.attributes?.testimonial_category?.data?.attributes
+    //                 ?.Category ===
+    //               state.testimonialCategoryList[1]?.attributes?.Category
+    //           )
+    //           .map((slide, index) => (
+    //             <SwiperSlide className="" key={index}>
+    //               <div
+    //                 style={{
+    //                   backgroundImage: `url(${slide?.attributes?.media?.data?.attributes?.url})`,
+    //                 }}
+    //                 className="bg-cover bg-no-repeat w-40 h-40 rounded-full relative bg-center m-auto
+    //           border-4 drop-shadow-xl border-whiteCol z-30 -mb-5 "
+    //               ></div>
+    //               <div className="relative rounded-3xl bg-primary text-white  lg:min-h-[230px]  min-h-[170px] md:px-10 px-8 py-8  mx-auto my-auto">
+    //                 <h2 className="m-0 text-secondary">
+    //                   {slide?.attributes?.name}
+    //                 </h2>
+    //                 <h5 className="m-0 mb-2 text-whiteCol">
+    //                   {slide?.attributes?.programme}
+    //                 </h5>
+    //                 <h5 className="m-0 text-justify text-whiteCol">
+    //                   {slide?.attributes?.description}
+    //                 </h5>
+    //               </div>
+    //             </SwiperSlide>
+    //           ))}
+    //       </Swiper>
+    //     </div>
+
+    //     {/* 3rd------------------------------------ */}
+    //     <div className="hidden md:block   h-full lg:w-[30%] md:w-[45%] m-auto ">
+    //       <h2 className="text-center">
+    //         {state.testimonialCategoryList[2]?.attributes?.Category}
+    //       </h2>
+
+    //       <Swiper
+    //         cssMode={true}
+    //         autoplay={{
+    //           delay: 2500,
+    //           disableOnInteraction: false,
+    //         }}
+    //         loop={true}
+    //         modules={[Autoplay]}
+    //         className=" "
+    //       >
+    //         {state.testimonialList
+    //           .filter(
+    //             (item) =>
+    //               item?.attributes?.testimonial_category?.data?.attributes
+    //                 ?.Category ===
+    //               state.testimonialCategoryList[2]?.attributes?.Category
+    //           )
+    //           .map((slide, index) => (
+    //             <SwiperSlide className="" key={index}>
+    //               <div
+    //                 style={{
+    //                   backgroundImage: `url(${slide?.attributes?.media?.data?.attributes?.url})`,
+    //                 }}
+    //                 className="bg-cover bg-no-repeat w-40 h-40 rounded-full relative bg-center m-auto
+    //           border-4 drop-shadow-xl border-whiteCol z-30 -mb-5 "
+    //               ></div>
+    //               <div className="relative rounded-3xl bg-primary text-white h-min lg:min-h-[230px] md:min-h-[170px]  md:px-10 px-8 py-8  mx-auto my-auto">
+    //                 <h2 className="m-0 text-secondary">
+    //                   {slide?.attributes?.name}
+    //                 </h2>
+    //                 <h5 className="m-0 mb-2 text-whiteCol">
+    //                   {slide?.attributes?.programme}
+    //                 </h5>
+    //                 <h5 className="m-0 mb-2 text-secondary ">
+    //                   {slide?.attributes?.batch}
+    //                 </h5>
+    //                 <h5 className="m-0 text-justify text-whiteCol">
+    //                   {slide?.attributes?.description}
+    //                 </h5>
+    //               </div>
+    //             </SwiperSlide>
+    //           ))}
+    //       </Swiper>
+    //     </div>
+    //   </div>
+    //   <div className="w-full h-48   absolute bottom-0 left-0  bg-danger"></div>
+    // </div>
   );
 };
 

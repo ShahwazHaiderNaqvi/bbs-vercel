@@ -161,7 +161,9 @@ const MobileHeader = ({ delayFun = () => {} }) => {
               className="invert"
             />
             <Link href={'https://erp.bbs.ac.in/'}>
-              <h6 className=" font-semibold text-whiteCol" onClick={delayFun}>
+              {/* <h6 className=" font-semibold text-whiteCol" onClick={delayFun}>
+               */}
+               <h6 className=" font-semibold text-whiteCol" onClick={delayFun}>
                 Student Portal
               </h6>
             </Link>

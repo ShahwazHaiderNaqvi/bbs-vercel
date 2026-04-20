@@ -35,7 +35,7 @@ const CongractsSection = ({ companySliderdisplay = true }) => {
   const RecruitersCompanies = keyRecruiters;
 
   return (
-    <section className="md:pb-18 pb-10 md:pt-18 pt-10 md:px-24 px-10 congo-bg ">
+    <section className="md:pb-18 pb-10 md:pt-18 pt-10 md:px-24 px-10 md:h-[580px]  bg-cover bg-no-repeat congo-bg ">
       {/* Text Section */}
 
       {/* Slider Section */}
@@ -65,15 +65,15 @@ const CongractsSection = ({ companySliderdisplay = true }) => {
               Valmet Flow Control
             </p>
           </div>
-
-          <Image
+<div className='w-[360px]'></div>
+          {/* <Image
             unoptimized={true}
             src="/home/bestUniversity/Photo 3 NEW_cut.webp"
             alt="Congracts Section"
             className="w-[55%] lg:block hidden "
             height={400}
             width={600}
-          />
+          /> */}
         </div>
       </div>
       {/* Companies Slider */}
@@ -89,9 +89,9 @@ const CongractsSection = ({ companySliderdisplay = true }) => {
           </div>
         </div>
       )}
-      <div className="md:float-right float-none md:text-right text-center md:leading-normal text-whiteCol text-lg font-medium mt-3 montserrat cursor-pointer hover:text-white hover:border-b hover:border-white md:w-fit">
+      {/* <div className="md:float-right float-none md:text-right text-center md:leading-normal text-whiteCol text-lg font-medium mt-3 montserrat cursor-pointer hover:text-white hover:border-b hover:border-white md:w-fit">
         AND MANY MORE
-      </div>
+      </div> */}
     </section>
   );
 };

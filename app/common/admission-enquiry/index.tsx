@@ -215,14 +215,14 @@ const handleRecaptchaChange = (token: string | null) => {
                 unoptimized={true}
                   src="/cross.webp"
                   alt="Cross"
-                  className="fixed top-3 h-7 left-2 cursor-pointer z-50"
+                  className="fixed top-3 h-7 left-2 cursor-pointer z-50 invert"
                   onClick={onClose}
                   width={29}
                   height={50}
                 />
                 <form
                   onSubmit={handleSubmit(onSubmit)}
-                  className="relative flex flex-col px-8 pb-8 md:px-6 md:pb-6 md:pt-6 pt-2 gap-1 text-center bg-secondary"
+                  className="relative flex flex-col px-8 pb-8 md:px-6 md:pb-6 md:pt-6 pt-2 gap-1 text-center bg-primary-new-light"
                 >
                   
                   <p className="text-2xl drop-shadow-lg text-whiteCol font-bold	">
@@ -404,9 +404,21 @@ const handleRecaptchaChange = (token: string | null) => {
                       )}
                     </div>
                   </div>
+
+                 <div className="flex items-start gap-2 pb-2">
+  <input type="checkbox" className="mt-1 cursor-pointer" />
+
+  <div className="text-[10px] text-whiteCol sm:w-44 text-start ">
+    <p className='text-nowrap'>I would like to receive communication from </p>
+    <p className='text-nowrap'>BBS Group of Institutions via and
+    SMS, Email, RCS </p>
+    <p className='text-nowrap'>WhatsApp for services, offers, and updates.</p>
+  </div>
+</div>
+
                   <button
                     type="submit"
-                    className={`sign-btn bg-primary text-whiteCol border rounded-3xl	py-2 font-semibold cursor-pointer hover:bg-blue-600`}
+                    className={`sign-btn bg-danger1 text-primary border rounded-3xl	py-2 font-semibold cursor-pointer hover:bg-blue-800`}
                   >
                     Submit
                   </button>

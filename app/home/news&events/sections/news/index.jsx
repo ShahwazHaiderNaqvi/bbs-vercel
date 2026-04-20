@@ -25,23 +25,24 @@ const News = ({ handleMouseOver, handleMouseOut, newsList = [] }) => {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-2 h-60">
+     <div className={`bg-[url('/home/newsBg.webp')] px-10 md:px20  md:bg-cover  relative pt-16 pb-24   bg-no-repeat  bg-center flex justify-center  items-center`}>
+      <div className="grid grid-cols-1 gap-2 md:h-72">
         <div className="flex justify-between items-center h-full">
-          <h2 className="text-start text-3xl md:text-5xl text-primary text-nowrap">
+          <h2 className="text-start text-3xl md:text-5xl text-whiteCol text-nowrap">
             {' '}
             Latest News
           </h2>
           <div className="flex justify-center gap-4 mt-4 ">
             <button
               onClick={() => swiperRef.current?.slidePrev()}
-              className="bg-[#155a96] text-white p-1 rounded-md"
+              className="bg-primary text-white p-1 rounded-md"
             >
               <ChevronLeft className="w-8 h-8 text-whiteCol" />
             </button>
 
             <button
               onClick={() => swiperRef.current?.slideNext()}
-              className="bg-primary-new-light text-white p-1 rounded-md"
+              className="bg-primary text-white p-1 rounded-md"
             >
               <ChevronRight className="w-8 h-8 text-whiteCol" />
             </button>
@@ -65,7 +66,7 @@ const News = ({ handleMouseOver, handleMouseOut, newsList = [] }) => {
               spaceBetween: 20,
             },
             694: {
-              slidesPerView: 2,
+              slidesPerView: 1,
               spaceBetween: 20,
             },
             772: {
@@ -106,16 +107,16 @@ const News = ({ handleMouseOver, handleMouseOut, newsList = [] }) => {
               key={index}
               className="rounded-2xl h-full border-2 border-[#a8a7a7] border-opacity-30"
             >
-              {console.log(elements, 'elementttttttt')}
               <div
                 key={index}
                 className="flex bg-whiteCol rounded-xl shadow-md overflow-hidden w-full h-40 md:h-full"
               >
                 {/* Date Box */}
-                <div className="bg-primary-new-light text-whiteCol flex flex-col items-center justify-center px-4 py-2 min-w-[120px] ">
+                <div className="bg-danger text-whiteCol flex flex-col items-center justify-center px-4 py-2 min-w-[120px] ">
                   <p className="text-xs md:text-sm font-medium text-center sm:leading-6 leading-5 text-neutral-400 text-nowrap text-seaGreen"></p>
                   <Calendar className="w-4 h-4" />
-                  <div className="text-2xl font-bold text-nowrap">
+                  <div className="text-2xl
+                   font-bold text-nowrap">
                     {elements?.attributes?.publishedAt
                       ? new Date(
                           elements?.attributes?.publishedAt,
@@ -136,7 +137,7 @@ const News = ({ handleMouseOver, handleMouseOut, newsList = [] }) => {
 
                 {/* Content */}
                 <div className="py-3 px-4 flex flex-col justify-between">
-                  <h3 className="text-lg md:text-xl font-semibold text-primary  ">
+                  <h3 className="text-lg md:text-xl font-semibold text-primary text-start  ">
                     {elements?.attributes?.Title}
                   </h3>
                   <Link
@@ -144,7 +145,7 @@ const News = ({ handleMouseOver, handleMouseOut, newsList = [] }) => {
                   >
                     <ButtonCustom
                       target="_blank"
-                      btnColor="seaGreen"
+                      btnColor="primary"
                       textCol="whiteCol"
                       btnText="Know More"
                       btnHeight="9"
@@ -156,6 +157,7 @@ const News = ({ handleMouseOver, handleMouseOut, newsList = [] }) => {
             </SwiperSlide>
           ))}
         </Swiper>
+      </div>
       </div>
     </>
   );

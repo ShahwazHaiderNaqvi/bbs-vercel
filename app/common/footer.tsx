@@ -211,6 +211,9 @@ const Footer = () => {
           <Link href={'/privacy-policy'}>
             <h5>• Privacy Policy</h5>
           </Link>
+          <Link href={'/terms-conditions'}>
+            <h5>• Terms & Conditions</h5>
+          </Link>
           <Link href={'#'}>
             <h5>• Feedback</h5>
           </Link>
